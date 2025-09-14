@@ -1,25 +1,38 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
+///Widget which shows the file explorer
 class Explorer extends StatefulWidget {
+  ///
   const Explorer({super.key});
 
   @override
   State<Explorer> createState() => _ExplorerState();
 }
 
+///[ExplorerElement] represent the object which holds the [path], [type],
+///[size], [modified] data about each element found by explorer
 class ExplorerElement {
-  final String path;
-
-  final int size, type;
-  final DateTime modified;
+  ///Requires [path], [type], [size], [modified], of the element
   ExplorerElement({
     required this.path,
     required this.type,
     required this.size,
     required this.modified,
   });
+
+  ///The full path of the element
+  final String path;
+
+  ///The full size in bytes of the element
+  final int size;
+
+  ///[type]
+  final int type;
+
+  ///[modified] represent the last modified Date and time of the element
+  final DateTime modified;
 }
 
 class _ExplorerState extends State<Explorer> {
@@ -27,7 +40,7 @@ class _ExplorerState extends State<Explorer> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('File Explorer - /')),
+      appBar: AppBar(title: const Text("File Explorer - /")),
       body: FutureBuilder(
         future: _future,
         builder:
@@ -35,7 +48,7 @@ class _ExplorerState extends State<Explorer> {
                 s.hasError
                     ? Text(s.error.toString())
                     : !s.hasData
-                    ? CircularProgressIndicator()
+                    ? const CircularProgressIndicator()
                     : ListView.builder(
                       itemCount: s.data!.length,
                       itemBuilder:
@@ -58,7 +71,7 @@ class _ExplorerState extends State<Explorer> {
     _init();
   }
 
-  void _init([String path = '/']) {
+  void _init([String path = "/"]) {
     setState(() {
       // _future = ExplorerElement.readLocation(path);
     });

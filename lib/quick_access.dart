@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
+///Quick Access View
 class QuickAccess extends StatefulWidget {
+  ///
   const QuickAccess({super.key});
 
   @override

@@ -1,13 +1,13 @@
-import 'package:explorer/home.dart';
-import 'package:flutter/material.dart';
-import 'package:multi_window/multi_window.dart';
-import 'package:window_manager/window_manager.dart';
+import "package:explorer/home.dart";
+import "package:flutter/material.dart";
+import "package:multi_window/multi_window.dart";
+import "package:window_manager/window_manager.dart";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
 
-  windowManager.waitUntilReadyToShow(WindowOptions(), () async {
+  await windowManager.waitUntilReadyToShow(const WindowOptions(), () async {
     await windowManager.show();
     await windowManager.focus();
   });
@@ -16,7 +16,9 @@ void main() async {
   runApp(const FileExplorerApp());
 }
 
+///Main skelethon of the app
 class FileExplorerApp extends StatelessWidget {
+  ///
   const FileExplorerApp({super.key});
 
   @override
@@ -26,7 +28,7 @@ class FileExplorerApp extends StatelessWidget {
       theme: ThemeData(),
       darkTheme: ThemeData.dark(),
 
-      home: Home(),
+      home: const Home(),
     );
   }
 }

@@ -1,21 +1,24 @@
-import 'dart:io';
+import "dart:io";
 
+import "package:flutter/material.dart";
+
+///
 Future<void> something() async {
-  final root = Directory('/');
+  final root = Directory("/");
   try {
-    await for (var entity in root.list(recursive: true, followLinks: false)) {
+    await for (final entity in root.list(recursive: true, followLinks: false)) {
       if (entity is File) {
         try {
           final size = await entity.length();
-          print('${entity.path} -> $size bytes');
+          debugPrint("${entity.path} -> $size bytes");
         } catch (e) {
-          print('Could not get size for ${entity.path}: $e');
+          debugPrint("Could not get size for ${entity.path}: $e");
         }
       } else if (entity is Directory) {
-        print('${entity.path}/');
+        debugPrint("${entity.path}/");
       }
     }
   } catch (e) {
-    print('Error listing files: $e');
+    debugPrint("Error listing files: $e");
   }
 }
